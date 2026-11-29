@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const ko: Messages = {
+  'command.setColor': '활성 파일의 색 설정',
+  'command.setFolderColor': '활성 파일이 있는 폴더의 색 설정',
+  'command.clearColor': '활성 파일의 색 지우기',
+  'menu.setColor': '색 설정',
+
+  'modal.title': '색 설정: {name}',
+  'modal.inherits': '{path}에서 색을 상속합니다.',
+  'modal.cascade.name': '안의 모든 항목에 색 적용',
+  'modal.cascade.descOn': '직접 선택하지 않으면 설정(켜짐)을 따릅니다.',
+  'modal.cascade.descOff': '직접 선택하지 않으면 설정(꺼짐)을 따릅니다.',
+  'modal.cascade.follow': '설정 따르기',
+  'modal.cascade.yes': '예',
+  'modal.cascade.no': '아니요',
+  'modal.emptyPalette': '팔레트가 비어 있습니다. 설정에서 색을 추가하거나 사용자 지정 색을 선택하세요.',
+  'modal.custom': '사용자 지정 색',
+  'modal.use': '사용',
+  'modal.clear': '색 지우기',
+
+  'import.noData': '이 보관함에는 File Color가 저장한 데이터가 없습니다.',
+  'import.unreadable': 'File Color의 데이터 파일을 읽을 수 없습니다.',
+  'import.noColors': 'File Color의 데이터 파일에 색이 없습니다.',
+  'import.done': '색 {colors}개와 팔레트 항목 {palette}개를 가져왔습니다.',
+  'import.doneSkipped': '색 {colors}개와 팔레트 항목 {palette}개를 가져왔고, 변환할 수 없던 {skipped}개는 건너뛰었습니다.',
+
+  'mode.text': '텍스트',
+  'mode.background': '배경',
+  'mode.both': '텍스트와 배경',
+  'heading.appearance': '모양',
+  'heading.palette': '팔레트',
+  'heading.migration': '이전',
+  'setting.applyTo.name': '색 적용 대상',
+  'setting.applyTo.desc': '항목의 텍스트, 배경 또는 둘 다. 팔레트 항목에서 "| text", "| background", "| both"로 이 설정을 덮어쓸 수 있습니다.',
+  'setting.strength.name': '배경 강도',
+  'setting.strength.desc': '배경 색조의 진하기(퍼센트)입니다. 반투명이라 밝은 테마와 어두운 테마 모두에서 잘 어울립니다.',
+  'setting.cascade.name': '폴더 안의 모든 항목에 색 적용',
+  'setting.cascade.desc': '색이 지정된 폴더는 자체 색이 없는 안의 파일과 폴더에도 색을 입힙니다. 각 폴더는 색을 설정할 때 이 옵션을 덮어쓸 수 있습니다.',
+  'setting.palette.name': '팔레트',
+  'setting.palette.desc': '한 줄에 색 하나: 이름: #hex. 필요하면 | text, | background 또는 | both를 덧붙이세요. 색 이름을 바꿔도 그 색을 쓰는 항목은 유지됩니다.',
+  'setting.reset.name': '팔레트 초기화',
+  'setting.reset.desc': '기본 색으로 되돌립니다. 팔레트에 없는 색을 쓰는 항목은 그 색을 다시 추가할 때까지 색이 표시되지 않습니다.',
+  'setting.import.name': 'File Color에서 가져오기',
+  'setting.import.desc': '이 보관함에서 File Color가 저장한 팔레트와 색을 읽어 여기에 추가합니다. 한 번만 실행하면 되며, 다시 실행해도 문제없습니다.',
+  'button.reset': '초기화',
+  'button.import': '가져오기',
+};
+
+export default ko;

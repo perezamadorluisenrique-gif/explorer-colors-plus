@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const ja: Messages = {
+  'command.setColor': 'アクティブなファイルの色を設定',
+  'command.setFolderColor': 'アクティブなファイルのフォルダの色を設定',
+  'command.clearColor': 'アクティブなファイルの色を解除',
+  'menu.setColor': '色を設定',
+
+  'modal.title': '色を設定: {name}',
+  'modal.inherits': '色は {path} から継承されています。',
+  'modal.cascade.name': '中身すべてに色を付ける',
+  'modal.cascade.descOn': '設定（オン）に従います。ここで選ぶと上書きされます。',
+  'modal.cascade.descOff': '設定（オフ）に従います。ここで選ぶと上書きされます。',
+  'modal.cascade.follow': '設定に従う',
+  'modal.cascade.yes': 'はい',
+  'modal.cascade.no': 'いいえ',
+  'modal.emptyPalette': 'パレットが空です。設定で色を追加するか、カスタムカラーを選んでください。',
+  'modal.custom': 'カスタムカラー',
+  'modal.use': '使用',
+  'modal.clear': '色を解除',
+
+  'import.noData': 'この保管庫に File Color の保存データはありません。',
+  'import.unreadable': 'File Color のデータファイルを読み込めませんでした。',
+  'import.noColors': 'File Color のデータファイルに色が含まれていません。',
+  'import.done': '色 {colors} 件とパレット項目 {palette} 件をインポートしました。',
+  'import.doneSkipped': '色 {colors} 件とパレット項目 {palette} 件をインポートしました。変換できなかった {skipped} 件はスキップしました。',
+
+  'mode.text': 'テキスト',
+  'mode.background': '背景',
+  'mode.both': 'テキストと背景',
+  'heading.appearance': '外観',
+  'heading.palette': 'パレット',
+  'heading.migration': '移行',
+  'setting.applyTo.name': '色を適用する対象',
+  'setting.applyTo.desc': '項目のテキスト、背景、またはその両方。パレット項目ごとに「| text」「| background」「| both」で上書きできます。',
+  'setting.strength.name': '背景の濃さ',
+  'setting.strength.desc': '背景の色合いの強さ（パーセント）。半透明なので、ライトテーマでもダークテーマでも使えます。',
+  'setting.cascade.name': 'フォルダの中身すべてに色を付ける',
+  'setting.cascade.desc': '色を付けたフォルダは、独自の色を持たない中のファイルやフォルダにも色を付けます。フォルダごとに色を設定するときに上書きできます。',
+  'setting.palette.name': 'パレット',
+  'setting.palette.desc': '1 行に 1 色：名前: #hex。必要に応じて | text、| background、| both を付けます。色の名前を変えても、その色を使っている項目は維持されます。',
+  'setting.reset.name': 'パレットをリセット',
+  'setting.reset.desc': '既定の色に戻します。パレットにない色を使っている項目は、その色を追加し直すまで色が付かなくなります。',
+  'setting.import.name': 'File Color からインポート',
+  'setting.import.desc': 'この保管庫で File Color が保存したパレットと色を読み込んで、ここに追加します。1 回実行すれば十分で、もう一度実行しても問題ありません。',
+  'button.reset': 'リセット',
+  'button.import': 'インポート',
+};
+
+export default ja;

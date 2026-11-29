@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const ru: Messages = {
+  'command.setColor': 'Задать цвет активного файла',
+  'command.setFolderColor': 'Задать цвет папки активного файла',
+  'command.clearColor': 'Убрать цвет активного файла',
+  'menu.setColor': 'Задать цвет',
+
+  'modal.title': 'Задать цвет: {name}',
+  'modal.inherits': 'Наследует цвет от {path}.',
+  'modal.cascade.name': 'Красить всё внутри',
+  'modal.cascade.descOn': 'Следует настройке (включена), если вы не выберете иное.',
+  'modal.cascade.descOff': 'Следует настройке (выключена), если вы не выберете иное.',
+  'modal.cascade.follow': 'Следовать настройке',
+  'modal.cascade.yes': 'Да',
+  'modal.cascade.no': 'Нет',
+  'modal.emptyPalette': 'Палитра пуста. Добавьте цвета в настройках или выберите свой цвет.',
+  'modal.custom': 'Свой цвет',
+  'modal.use': 'Применить',
+  'modal.clear': 'Убрать цвет',
+
+  'import.noData': 'В этом хранилище нет сохранённых данных File Color.',
+  'import.unreadable': 'Не удалось прочитать файл данных File Color.',
+  'import.noColors': 'В файле данных File Color нет цветов.',
+  'import.done': 'Импортировано цветов: {colors}, записей палитры: {palette}.',
+  'import.doneSkipped': 'Импортировано цветов: {colors}, записей палитры: {palette}; не удалось преобразовать: {skipped}.',
+
+  'mode.text': 'Текст',
+  'mode.background': 'Фон',
+  'mode.both': 'Текст и фон',
+  'heading.appearance': 'Внешний вид',
+  'heading.palette': 'Палитра',
+  'heading.migration': 'Перенос',
+  'setting.applyTo.name': 'Применять цвет к',
+  'setting.applyTo.desc': 'Тексту элемента, его фону или к обоим. Запись палитры может переопределить это через «| text», «| background» или «| both».',
+  'setting.strength.name': 'Насыщенность фона',
+  'setting.strength.desc': 'Насколько сильный оттенок фона, в процентах. Оттенок полупрозрачный, поэтому подходит и светлым, и тёмным темам.',
+  'setting.cascade.name': 'Красить всё внутри папок',
+  'setting.cascade.desc': 'Цветная папка красит и файлы с папками внутри неё, если у них нет своего цвета. Каждая папка может переопределить это при выборе её цвета.',
+  'setting.palette.name': 'Палитра',
+  'setting.palette.desc': 'Один цвет на строку: Название: #hex. При желании добавьте | text, | background или | both. При переименовании цвета элементы, которые его используют, сохраняются.',
+  'setting.reset.name': 'Сбросить палитру',
+  'setting.reset.desc': 'Вернуть цвета по умолчанию. Элементы с цветом, которого нет в палитре, перестанут быть окрашенными, пока вы его не добавите снова.',
+  'setting.import.name': 'Импорт из File Color',
+  'setting.import.desc': 'Читает палитру и цвета, сохранённые File Color в этом хранилище, и добавляет их сюда. Достаточно запустить один раз; повторный запуск не навредит.',
+  'button.reset': 'Сбросить',
+  'button.import': 'Импорт',
+};
+
+export default ru;

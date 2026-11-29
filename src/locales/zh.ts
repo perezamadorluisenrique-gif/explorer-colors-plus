@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const zh: Messages = {
+  'command.setColor': '设置当前文件的颜色',
+  'command.setFolderColor': '设置当前文件所在文件夹的颜色',
+  'command.clearColor': '清除当前文件的颜色',
+  'menu.setColor': '设置颜色',
+
+  'modal.title': '设置颜色：{name}',
+  'modal.inherits': '颜色继承自 {path}。',
+  'modal.cascade.name': '为内部所有内容着色',
+  'modal.cascade.descOn': '跟随设置（已开启），除非你另行选择。',
+  'modal.cascade.descOff': '跟随设置（已关闭），除非你另行选择。',
+  'modal.cascade.follow': '跟随设置',
+  'modal.cascade.yes': '是',
+  'modal.cascade.no': '否',
+  'modal.emptyPalette': '调色板为空。请在设置中添加颜色，或选择自定义颜色。',
+  'modal.custom': '自定义颜色',
+  'modal.use': '使用',
+  'modal.clear': '清除颜色',
+
+  'import.noData': 'File Color 在此库中没有保存的数据。',
+  'import.unreadable': '无法读取 File Color 的数据文件。',
+  'import.noColors': 'File Color 的数据文件中没有颜色。',
+  'import.done': '已导入 {colors} 个颜色和 {palette} 个调色板条目。',
+  'import.doneSkipped': '已导入 {colors} 个颜色和 {palette} 个调色板条目，{skipped} 个无法转换而被跳过。',
+
+  'mode.text': '文字',
+  'mode.background': '背景',
+  'mode.both': '文字和背景',
+  'heading.appearance': '外观',
+  'heading.palette': '调色板',
+  'heading.migration': '迁移',
+  'setting.applyTo.name': '颜色应用于',
+  'setting.applyTo.desc': '项目的文字、背景或两者。调色板条目可用“| text”“| background”或“| both”覆盖此设置。',
+  'setting.strength.name': '背景强度',
+  'setting.strength.desc': '背景色调的浓淡，以百分比表示。色调是半透明的，因此在浅色和深色主题中都适用。',
+  'setting.cascade.name': '为文件夹内的所有内容着色',
+  'setting.cascade.desc': '带颜色的文件夹也会为其中的文件和文件夹着色，除非它们有自己的颜色。每个文件夹在设置颜色时可以覆盖此选项。',
+  'setting.palette.name': '调色板',
+  'setting.palette.desc': '每行一种颜色：名称: #hex。可选地添加 | text、| background 或 | both。重命名颜色后，使用它的项目会保留该颜色。',
+  'setting.reset.name': '重置调色板',
+  'setting.reset.desc': '恢复默认颜色。使用了调色板中不存在的颜色的项目将不再着色，直到你把它加回来。',
+  'setting.import.name': '从 File Color 导入',
+  'setting.import.desc': '读取 File Color 在此库中保存的调色板和颜色，并添加到这里。运行一次即可；重复运行也没有影响。',
+  'button.reset': '重置',
+  'button.import': '导入',
+};
+
+export default zh;

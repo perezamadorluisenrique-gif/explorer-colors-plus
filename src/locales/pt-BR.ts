@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const ptBR: Messages = {
+  'command.setColor': 'Definir a cor do arquivo ativo',
+  'command.setFolderColor': 'Definir a cor da pasta do arquivo ativo',
+  'command.clearColor': 'Remover a cor do arquivo ativo',
+  'menu.setColor': 'Definir cor',
+
+  'modal.title': 'Definir cor: {name}',
+  'modal.inherits': 'Herda a cor de {path}.',
+  'modal.cascade.name': 'Colorir tudo o que está dentro',
+  'modal.cascade.descOn': 'Segue a configuração (ativada), a menos que você escolha outra coisa.',
+  'modal.cascade.descOff': 'Segue a configuração (desativada), a menos que você escolha outra coisa.',
+  'modal.cascade.follow': 'Seguir a configuração',
+  'modal.cascade.yes': 'Sim',
+  'modal.cascade.no': 'Não',
+  'modal.emptyPalette': 'A paleta está vazia. Adicione cores nas configurações ou escolha uma cor personalizada.',
+  'modal.custom': 'Cor personalizada',
+  'modal.use': 'Usar',
+  'modal.clear': 'Remover cor',
+
+  'import.noData': 'O File Color não tem dados salvos neste cofre.',
+  'import.unreadable': 'Não foi possível ler o arquivo de dados do File Color.',
+  'import.noColors': 'O arquivo de dados do File Color não tem cores.',
+  'import.done': '{colors} cores e {palette} entradas de paleta importadas.',
+  'import.doneSkipped': '{colors} cores e {palette} entradas de paleta importadas; {skipped} não puderam ser convertidas.',
+
+  'mode.text': 'Texto',
+  'mode.background': 'Fundo',
+  'mode.both': 'Texto e fundo',
+  'heading.appearance': 'Aparência',
+  'heading.palette': 'Paleta',
+  'heading.migration': 'Migração',
+  'setting.applyTo.name': 'Aplicar a cor a',
+  'setting.applyTo.desc': 'O texto do item, o fundo dele ou ambos. Uma entrada da paleta pode substituir isso com "| text", "| background" ou "| both".',
+  'setting.strength.name': 'Intensidade do fundo',
+  'setting.strength.desc': 'Quão forte é o tom do fundo, em porcentagem. Ele é translúcido e funciona em temas claros e escuros.',
+  'setting.cascade.name': 'Colorir tudo dentro das pastas',
+  'setting.cascade.desc': 'Uma pasta colorida também colore os arquivos e pastas dentro dela, a menos que tenham cor própria. Cada pasta pode substituir isso ao definir sua cor.',
+  'setting.palette.name': 'Paleta',
+  'setting.palette.desc': 'Uma cor por linha: Nome: #hex. Opcionalmente adicione | text, | background ou | both. Renomear uma cor mantém os itens que a usam.',
+  'setting.reset.name': 'Redefinir a paleta',
+  'setting.reset.desc': 'Restaura as cores padrão. Itens que usam uma cor que não está na paleta deixam de ser coloridos até você adicioná-la de novo.',
+  'setting.import.name': 'Importar do File Color',
+  'setting.import.desc': 'Lê a paleta e as cores salvas pelo File Color neste cofre e as adiciona aqui. Execute uma vez; executar de novo não causa problema.',
+  'button.reset': 'Redefinir',
+  'button.import': 'Importar',
+};
+
+export default ptBR;

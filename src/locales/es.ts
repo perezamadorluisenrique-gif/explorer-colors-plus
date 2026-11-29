@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const es: Messages = {
+  'command.setColor': 'Elegir el color del archivo activo',
+  'command.setFolderColor': 'Elegir el color de la carpeta del archivo activo',
+  'command.clearColor': 'Quitar el color del archivo activo',
+  'menu.setColor': 'Elegir color',
+
+  'modal.title': 'Elegir color: {name}',
+  'modal.inherits': 'Hereda su color de {path}.',
+  'modal.cascade.name': 'Colorear todo lo que hay dentro',
+  'modal.cascade.descOn': 'Sigue el ajuste (activado) salvo que elijas otra cosa.',
+  'modal.cascade.descOff': 'Sigue el ajuste (desactivado) salvo que elijas otra cosa.',
+  'modal.cascade.follow': 'Seguir el ajuste',
+  'modal.cascade.yes': 'Sí',
+  'modal.cascade.no': 'No',
+  'modal.emptyPalette': 'La paleta está vacía. Añade colores en los ajustes o elige un color personalizado.',
+  'modal.custom': 'Color personalizado',
+  'modal.use': 'Usar',
+  'modal.clear': 'Quitar color',
+
+  'import.noData': 'File Color no tiene datos guardados en esta bóveda.',
+  'import.unreadable': 'No se pudo leer el archivo de datos de File Color.',
+  'import.noColors': 'El archivo de datos de File Color no contiene colores.',
+  'import.done': 'Se importaron {colors} colores y {palette} entradas de la paleta.',
+  'import.doneSkipped': 'Se importaron {colors} colores y {palette} entradas de la paleta; {skipped} no se pudieron convertir.',
+
+  'mode.text': 'Texto',
+  'mode.background': 'Fondo',
+  'mode.both': 'Texto y fondo',
+  'heading.appearance': 'Apariencia',
+  'heading.palette': 'Paleta',
+  'heading.migration': 'Migración',
+  'setting.applyTo.name': 'Aplicar el color a',
+  'setting.applyTo.desc': 'El texto del elemento, su fondo o ambos. Una entrada de la paleta puede cambiarlo con "| text", "| background" o "| both".',
+  'setting.strength.name': 'Intensidad del fondo',
+  'setting.strength.desc': 'Qué tan fuerte es el tinte del fondo, en porcentaje. Es translúcido, así que funciona en temas claros y oscuros.',
+  'setting.cascade.name': 'Colorear todo dentro de las carpetas',
+  'setting.cascade.desc': 'Una carpeta con color también colorea los archivos y carpetas que contiene, salvo que tengan color propio. Cada carpeta puede cambiarlo al elegir su color.',
+  'setting.palette.name': 'Paleta',
+  'setting.palette.desc': 'Un color por línea: Nombre: #hex. Opcionalmente añade | text, | background o | both. Si renombras un color, los elementos que lo usan lo conservan.',
+  'setting.reset.name': 'Restablecer la paleta',
+  'setting.reset.desc': 'Recupera los colores predeterminados. Los elementos que usan un color que no está en la paleta dejan de colorearse hasta que lo vuelvas a añadir.',
+  'setting.import.name': 'Importar desde File Color',
+  'setting.import.desc': 'Lee la paleta y los colores guardados por File Color en esta bóveda y los añade aquí. Ejecútalo una vez; repetirlo no hace daño.',
+  'button.reset': 'Restablecer',
+  'button.import': 'Importar',
+};
+
+export default es;

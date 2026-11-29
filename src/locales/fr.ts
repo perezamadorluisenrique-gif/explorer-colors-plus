@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const fr: Messages = {
+  'command.setColor': 'Définir la couleur du fichier actif',
+  'command.setFolderColor': 'Définir la couleur du dossier du fichier actif',
+  'command.clearColor': 'Effacer la couleur du fichier actif',
+  'menu.setColor': 'Définir la couleur',
+
+  'modal.title': 'Définir la couleur : {name}',
+  'modal.inherits': 'Hérite de la couleur de {path}.',
+  'modal.cascade.name': 'Colorer tout ce qu’il contient',
+  'modal.cascade.descOn': 'Suit le réglage (activé) sauf si vous choisissez autre chose.',
+  'modal.cascade.descOff': 'Suit le réglage (désactivé) sauf si vous choisissez autre chose.',
+  'modal.cascade.follow': 'Suivre le réglage',
+  'modal.cascade.yes': 'Oui',
+  'modal.cascade.no': 'Non',
+  'modal.emptyPalette': 'La palette est vide. Ajoutez des couleurs dans les réglages ou choisissez une couleur personnalisée.',
+  'modal.custom': 'Couleur personnalisée',
+  'modal.use': 'Utiliser',
+  'modal.clear': 'Effacer la couleur',
+
+  'import.noData': 'File Color n’a aucune donnée enregistrée dans ce coffre.',
+  'import.unreadable': 'Impossible de lire le fichier de données de File Color.',
+  'import.noColors': 'Le fichier de données de File Color ne contient aucune couleur.',
+  'import.done': '{colors} couleurs et {palette} entrées de palette importées.',
+  'import.doneSkipped': '{colors} couleurs et {palette} entrées de palette importées, {skipped} n’ont pas pu être converties.',
+
+  'mode.text': 'Texte',
+  'mode.background': 'Arrière-plan',
+  'mode.both': 'Texte et arrière-plan',
+  'heading.appearance': 'Apparence',
+  'heading.palette': 'Palette',
+  'heading.migration': 'Migration',
+  'setting.applyTo.name': 'Appliquer la couleur à',
+  'setting.applyTo.desc': 'Le texte de l’élément, son arrière-plan, ou les deux. Une entrée de la palette peut le remplacer avec « | text », « | background » ou « | both ».',
+  'setting.strength.name': 'Intensité de l’arrière-plan',
+  'setting.strength.desc': 'L’intensité de la teinte d’arrière-plan, en pourcentage. Elle est translucide et convient aux thèmes clairs comme sombres.',
+  'setting.cascade.name': 'Colorer tout le contenu des dossiers',
+  'setting.cascade.desc': 'Un dossier coloré colore aussi les fichiers et dossiers qu’il contient, sauf s’ils ont leur propre couleur. Chaque dossier peut le remplacer quand vous définissez sa couleur.',
+  'setting.palette.name': 'Palette',
+  'setting.palette.desc': 'Une couleur par ligne : Nom: #hex. Ajoutez éventuellement | text, | background ou | both. Renommer une couleur conserve les éléments qui l’utilisent.',
+  'setting.reset.name': 'Réinitialiser la palette',
+  'setting.reset.desc': 'Rétablit les couleurs par défaut. Les éléments qui utilisent une couleur absente de la palette ne sont plus colorés tant que vous ne la rajoutez pas.',
+  'setting.import.name': 'Importer depuis File Color',
+  'setting.import.desc': 'Lit la palette et les couleurs enregistrées par File Color dans ce coffre et les ajoute ici. À lancer une fois ; le relancer ne fait aucun mal.',
+  'button.reset': 'Réinitialiser',
+  'button.import': 'Importer',
+};
+
+export default fr;

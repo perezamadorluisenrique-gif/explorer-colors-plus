@@ -14,15 +14,16 @@ import {
 import type { ColorMode, FileTreeColorsSettings } from './src/colors.ts';
 import { buildCss, swatchCss } from './src/css.ts';
 import { convertFileColor, looksLikeFileColor } from './src/importer.ts';
+import { t } from './src/i18n.ts';
 import { clearEntry, getEntry, removeEntries, renameEntries, setEntry } from './src/paths.ts';
 import { moreDefinitions, renderMore } from './src/more-link.ts';
 
 const FILE_COLOR_ID = 'obsidian-file-color';
 
 const MODE_LABELS: Record<ColorMode, string> = {
-  text: 'Text',
-  background: 'Background',
-  both: 'Text and background',
+  text: t('mode.text'),
+  background: t('mode.background'),
+  both: t('mode.both'),
 };
 
 /** `undefined` follows the "Color everything inside" setting. */
@@ -49,7 +50,7 @@ export default class FileTreeColorsPlugin extends Plugin {
     this.registerEvent(
       this.app.workspace.on('file-menu', (menu, file) => {
         if (file.path === '/') return;
-        menu.addItem((item) => item.setTitle('Set color').setIcon('palette').onClick(() => this.pick(file)));
+        menu.addItem((item) => item.setTitle(t('menu.setColor')).setIcon('palette').onClick(() => this.pick(file)));
       }),
     );
 
@@ -72,7 +73,7 @@ export default class FileTreeColorsPlugin extends Plugin {
 
     this.addCommand({
       id: 'set-color',
-      name: 'Set color of the active file',
+      name: t('command.setColor'),
       icon: 'palette',
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
@@ -83,7 +84,7 @@ export default class FileTreeColorsPlugin extends Plugin {
     });
     this.addCommand({
       id: 'set-folder-color',
-      name: "Set color of the active file's folder",
+      name: t('command.setFolderColor'),
       icon: 'folder-open',
       checkCallback: (checking) => {
         const folder = this.app.workspace.getActiveFile()?.parent;
@@ -94,7 +95,7 @@ export default class FileTreeColorsPlugin extends Plugin {
     });
     this.addCommand({
       id: 'clear-color',
-      name: 'Clear color of the active file',
+      name: t('command.clearColor'),
       icon: 'eraser',
       checkCallback: (checking) => {
         const file = this.app.workspace.getActiveFile();
@@ -175,19 +176,20 @@ export default class FileTreeColorsPlugin extends Plugin {
   async importFileColor(): Promise<string> {
     const adapter = this.app.vault.adapter;
     const path = `${this.app.vault.configDir}/plugins/${FILE_COLOR_ID}/data.json`;
-    if (!(await adapter.exists(path))) return 'File Color has no saved data in this vault.';
+    if (!(await adapter.exists(path))) return t('import.noData');
     let raw: unknown;
     try {
       raw = JSON.parse(await adapter.read(path));
     } catch {
-      return 'Could not read the data file of File Color.';
+      return t('import.unreadable');
     }
-    if (!looksLikeFileColor(raw)) return 'The data file of File Color has no colors in it.';
+    if (!looksLikeFileColor(raw)) return t('import.noColors');
     const result = convertFileColor(raw, this.settings);
     this.settings = result.settings;
     await this.commitNow();
-    const skipped = result.skipped ? `, skipped ${result.skipped} that could not be converted` : '';
-    return `Imported ${result.colors} colors and ${result.palette} palette entries${skipped}.`;
+    return result.skipped
+      ? t('import.doneSkipped', { colors: result.colors, palette: result.palette, skipped: result.skipped })
+      : t('import.done', { colors: result.colors, palette: result.palette });
   }
 }
 
@@ -203,20 +205,20 @@ class ColorPickerModal extends Modal {
   onOpen() {
     const { contentEl, plugin, file } = this;
     const s = plugin.settings;
-    this.setTitle(`Set color: ${file.name}`);
+    this.setTitle(t('modal.title', { name: file.name }));
     contentEl.addClass('ftc-picker');
     const own = getEntry(s.colors, file.path);
     const inherited = !own ? effectiveColor(file.path, s) : null;
-    if (inherited) contentEl.createEl('p', { cls: 'ftc-note', text: `Inherits its color from ${inherited.entry.path}.` });
+    if (inherited) contentEl.createEl('p', { cls: 'ftc-note', text: t('modal.inherits', { path: inherited.entry.path }) });
 
     let children: ChildrenChoice = own?.children === undefined ? 'default' : own.children ? 'yes' : 'no';
     if (file instanceof TFolder) {
       new Setting(contentEl)
-        .setName('Color everything inside')
-        .setDesc(`Follows the setting (${s.cascade ? 'on' : 'off'}) unless you choose.`)
+        .setName(t('modal.cascade.name'))
+        .setDesc(t(s.cascade ? 'modal.cascade.descOn' : 'modal.cascade.descOff'))
         .addDropdown((d) =>
           d
-            .addOptions({ default: 'Follow the setting', yes: 'Yes', no: 'No' })
+            .addOptions({ default: t('modal.cascade.follow'), yes: t('modal.cascade.yes'), no: t('modal.cascade.no') })
             .setValue(children)
             .onChange((v) => (children = v as ChildrenChoice)),
         );
@@ -237,18 +239,18 @@ class ColorPickerModal extends Modal {
       if (own?.color === entry.id) b.addClass('is-current');
       b.addEventListener('click', () => apply(entry.id));
     }
-    if (!s.palette.length) contentEl.createEl('p', { cls: 'ftc-note', text: 'The palette is empty. Add colors in the settings, or pick a custom color.' });
+    if (!s.palette.length) contentEl.createEl('p', { cls: 'ftc-note', text: t('modal.emptyPalette') });
 
     let custom = own && own.color.startsWith('#') ? own.color : '#3e63dd';
     if (custom.length !== 7) custom = '#3e63dd';
     new Setting(contentEl)
-      .setName('Custom color')
+      .setName(t('modal.custom'))
       .addColorPicker((c) => c.setValue(custom).onChange((v) => (custom = v)))
-      .addButton((b) => b.setButtonText('Use').setCta().onClick(() => sanitizeColor(custom) && apply(custom)));
+      .addButton((b) => b.setButtonText(t('modal.use')).setCta().onClick(() => sanitizeColor(custom) && apply(custom)));
 
     if (own) {
       new Setting(contentEl).addButton((b) => {
-        b.setButtonText('Clear color').onClick(() => {
+        b.setButtonText(t('modal.clear')).onClick(() => {
           plugin.clear(file.path);
           this.close();
         });
@@ -263,12 +265,12 @@ class ColorPickerModal extends Modal {
 }
 
 const TEXT = {
-  applyTo: { name: 'Apply color to', desc: 'The text of the item, its background, or both. A palette entry can override this with "| text", "| background" or "| both".' },
-  strength: { name: 'Background strength', desc: 'How strong the background tint is, in percent. The tint is translucent so it works in light and dark themes.' },
-  cascade: { name: 'Color everything inside folders', desc: 'A colored folder also colors the files and folders inside it, unless they have a color of their own. Each folder can override this when you set its color.' },
-  palette: { name: 'Palette', desc: 'One color per line: Name: #hex. Optionally add | text, | background or | both. Renaming a color keeps the items that use it.' },
-  reset: { name: 'Reset the palette', desc: 'Restore the default colors. Items using a color that is not in the palette stop being colored until you add it back.' },
-  import: { name: 'Import from File Color', desc: "Reads the palette and colors saved by File Color in this vault and adds them here. Run it once; running it again does no harm." },
+  applyTo: { name: t('setting.applyTo.name'), desc: t('setting.applyTo.desc') },
+  strength: { name: t('setting.strength.name'), desc: t('setting.strength.desc') },
+  cascade: { name: t('setting.cascade.name'), desc: t('setting.cascade.desc') },
+  palette: { name: t('setting.palette.name'), desc: t('setting.palette.desc') },
+  reset: { name: t('setting.reset.name'), desc: t('setting.reset.desc') },
+  import: { name: t('setting.import.name'), desc: t('setting.import.desc') },
 };
 
 class FileTreeColorsSettingTab extends PluginSettingTab {
@@ -283,7 +285,7 @@ class FileTreeColorsSettingTab extends PluginSettingTab {
     return [
       {
         type: 'group',
-        heading: 'Appearance',
+        heading: t('heading.appearance'),
         items: [
           { ...TEXT.applyTo, control: { type: 'dropdown', key: 'applyTo', options: MODE_LABELS, defaultValue: 'text' } },
           { ...TEXT.strength, control: { type: 'slider', key: 'backgroundStrength', min: 5, max: 100, step: 5, defaultValue: 25 } },
@@ -292,7 +294,7 @@ class FileTreeColorsSettingTab extends PluginSettingTab {
       },
       {
         type: 'group',
-        heading: 'Palette',
+        heading: t('heading.palette'),
         items: [
           { ...TEXT.palette, control: { type: 'textarea', key: 'palette', rows: 9, defaultValue: '' } },
           { ...TEXT.reset, action: () => void this.resetPalette() },
@@ -300,7 +302,7 @@ class FileTreeColorsSettingTab extends PluginSettingTab {
       },
       {
         type: 'group',
-        heading: 'Migration',
+        heading: t('heading.migration'),
         items: [{ ...TEXT.import, action: () => void this.runImport() }],
       },
       ...(moreDefinitions() as SettingDefinitionItem[]),
@@ -352,7 +354,7 @@ class FileTreeColorsSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     const s = this.plugin.settings;
     containerEl.empty();
-    new Setting(containerEl).setName('Appearance').setHeading();
+    new Setting(containerEl).setName(t('heading.appearance')).setHeading();
     new Setting(containerEl)
       .setName(TEXT.applyTo.name)
       .setDesc(TEXT.applyTo.desc)
@@ -369,24 +371,24 @@ class FileTreeColorsSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName(TEXT.cascade.name)
       .setDesc(TEXT.cascade.desc)
-      .addToggle((t) => t.setValue(s.cascade).onChange((v) => this.setControlValue('cascade', v)));
-    new Setting(containerEl).setName('Palette').setHeading();
+      .addToggle((tg) => tg.setValue(s.cascade).onChange((v) => this.setControlValue('cascade', v)));
+    new Setting(containerEl).setName(t('heading.palette')).setHeading();
     new Setting(containerEl)
       .setName(TEXT.palette.name)
       .setDesc(TEXT.palette.desc)
-      .addTextArea((t) => {
-        t.setValue(formatPalette(s.palette)).onChange((v) => this.setControlValue('palette', v));
-        t.inputEl.rows = 9;
+      .addTextArea((ta) => {
+        ta.setValue(formatPalette(s.palette)).onChange((v) => this.setControlValue('palette', v));
+        ta.inputEl.rows = 9;
       });
     new Setting(containerEl)
       .setName(TEXT.reset.name)
       .setDesc(TEXT.reset.desc)
-      .addButton((b) => b.setButtonText('Reset').onClick(() => void this.resetPalette()));
-    new Setting(containerEl).setName('Migration').setHeading();
+      .addButton((b) => b.setButtonText(t('button.reset')).onClick(() => void this.resetPalette()));
+    new Setting(containerEl).setName(t('heading.migration')).setHeading();
     new Setting(containerEl)
       .setName(TEXT.import.name)
       .setDesc(TEXT.import.desc)
-      .addButton((b) => b.setButtonText('Import').onClick(() => void this.runImport()));
+      .addButton((b) => b.setButtonText(t('button.import')).onClick(() => void this.runImport()));
   }
 }
 
