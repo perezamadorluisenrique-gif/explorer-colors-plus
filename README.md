@@ -4,6 +4,8 @@ Color files and folders in the file explorer, with a palette, cascading to child
 
 ![Files and folders colored in the Obsidian file explorer](https://raw.githubusercontent.com/perezamadorluisenrique-gif/explorer-colors-plus/main/docs/screenshot.png)
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/explorer-colors-plus/issues/new/choose) with the text and what it should say.
+
 ## What it does
 
 Right-click any file or folder in the file explorer and choose **Set color**. Pick a color from your palette or any custom color, and the item is tinted in the explorer: its text, its background, or both, plus the folder arrow. Colors follow files when you rename or move them, and disappear when you delete them.

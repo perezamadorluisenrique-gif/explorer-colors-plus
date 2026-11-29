@@ -1,0 +1,50 @@
+import type { Messages } from '../i18n.ts';
+
+const de: Messages = {
+  'command.setColor': 'Farbe der aktiven Datei festlegen',
+  'command.setFolderColor': 'Farbe des Ordners der aktiven Datei festlegen',
+  'command.clearColor': 'Farbe der aktiven Datei entfernen',
+  'menu.setColor': 'Farbe festlegen',
+
+  'modal.title': 'Farbe festlegen: {name}',
+  'modal.inherits': 'Übernimmt die Farbe von {path}.',
+  'modal.cascade.name': 'Alles darin einfärben',
+  'modal.cascade.descOn': 'Folgt der Einstellung (an), sofern du nichts anderes wählst.',
+  'modal.cascade.descOff': 'Folgt der Einstellung (aus), sofern du nichts anderes wählst.',
+  'modal.cascade.follow': 'Der Einstellung folgen',
+  'modal.cascade.yes': 'Ja',
+  'modal.cascade.no': 'Nein',
+  'modal.emptyPalette': 'Die Palette ist leer. Füge Farben in den Einstellungen hinzu oder wähle eine eigene Farbe.',
+  'modal.custom': 'Eigene Farbe',
+  'modal.use': 'Verwenden',
+  'modal.clear': 'Farbe entfernen',
+
+  'import.noData': 'File Color hat in diesem Vault keine gespeicherten Daten.',
+  'import.unreadable': 'Die Datendatei von File Color konnte nicht gelesen werden.',
+  'import.noColors': 'Die Datendatei von File Color enthält keine Farben.',
+  'import.done': '{colors} Farben und {palette} Paletteneinträge importiert.',
+  'import.doneSkipped': '{colors} Farben und {palette} Paletteneinträge importiert, {skipped} konnten nicht umgewandelt werden.',
+
+  'mode.text': 'Text',
+  'mode.background': 'Hintergrund',
+  'mode.both': 'Text und Hintergrund',
+  'heading.appearance': 'Darstellung',
+  'heading.palette': 'Palette',
+  'heading.migration': 'Migration',
+  'setting.applyTo.name': 'Farbe anwenden auf',
+  'setting.applyTo.desc': 'Den Text des Elements, seinen Hintergrund oder beides. Ein Paletteneintrag kann das mit "| text", "| background" oder "| both" überschreiben.',
+  'setting.strength.name': 'Stärke des Hintergrunds',
+  'setting.strength.desc': 'Wie kräftig die Hintergrundtönung ist, in Prozent. Sie ist durchscheinend und passt daher zu hellen und dunklen Themes.',
+  'setting.cascade.name': 'Alles in Ordnern einfärben',
+  'setting.cascade.desc': 'Ein gefärbter Ordner färbt auch die Dateien und Ordner darin, sofern sie keine eigene Farbe haben. Jeder Ordner kann das beim Festlegen seiner Farbe überschreiben.',
+  'setting.palette.name': 'Palette',
+  'setting.palette.desc': 'Eine Farbe pro Zeile: Name: #hex. Optional | text, | background oder | both anhängen. Beim Umbenennen einer Farbe bleiben die Elemente, die sie nutzen, erhalten.',
+  'setting.reset.name': 'Palette zurücksetzen',
+  'setting.reset.desc': 'Stellt die Standardfarben wieder her. Elemente mit einer Farbe, die nicht in der Palette steht, werden nicht mehr gefärbt, bis du sie wieder hinzufügst.',
+  'setting.import.name': 'Aus File Color importieren',
+  'setting.import.desc': 'Liest Palette und Farben, die File Color in diesem Vault gespeichert hat, und fügt sie hier hinzu. Einmal ausführen genügt; ein erneuter Lauf schadet nicht.',
+  'button.reset': 'Zurücksetzen',
+  'button.import': 'Importieren',
+};
+
+export default de;
