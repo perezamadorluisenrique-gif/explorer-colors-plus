@@ -2,7 +2,10 @@
 import type { MorePick } from './more-link.ts';
 
 export const PICKS: readonly MorePick[] = [
-	{ id: "note-reading-time", name: "Note Reading Time", desc: "Reading time in the status bar." },
-	{ id: "update-radar", name: "Update Radar", desc: "Background check for plugin updates." },
+	{ id: "canvas-finder", name: "Canvas Finder", desc: "Fuzzy-search cards and files on a canvas." },
+	{ id: "folder-index-notes", name: "Folder Index Notes", desc: "Keep an index note in every folder." },
 	{ id: "section-numbering", name: "Section Numbering", desc: "Number headings as an outline, links stay intact." },
 ];
+
+/** The page of the last row of the settings block (Pro page or shop), or null for none. */
+export const PRO_PAGE: string | null = 'https://plugins.bolsterfy.com/obsidian-plugins?ref=more-explorer-colors-plus';
