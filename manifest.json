@@ -1,9 +1,9 @@
 {
   "id": "explorer-colors-plus",
   "name": "Explorer Colors Plus",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.2.7",
-  "description": "Color files and folders in the file explorer, with a palette, cascading to children, and import from File Color.",
+  "description": "Give any folder or file its own colour in the file explorer: right-click, Set color, pick one. Colour the name, the background or both, and everything inside a folder if you want. Colours follow when you rename or move things.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false
