@@ -41,9 +41,14 @@ export default class FileTreeColorsPlugin extends Plugin {
 
   async onload() {
     this.settings = normalizeSettings(await this.loadData());
-    this.adopt(this.app.workspace.containerEl.ownerDocument);
-    this.app.workspace.iterateAllLeaves((leaf) => this.adopt(leaf.view.containerEl.ownerDocument));
+    this.adoptAll();
     this.registerEvent(this.app.workspace.on('window-open', (win) => this.adopt(win.doc)));
+    // On phones and tablets the side bars are separate documents, and the file
+    // explorer can move into one after the plugin has loaded, so look again.
+    this.app.workspace.onLayoutReady(() => this.adoptAll());
+    this.registerEvent(this.app.workspace.on('layout-change', () => this.adoptAll()));
+    this.registerEvent(this.app.workspace.on('active-leaf-change', () => this.adoptAll()));
+    this.registerEvent(this.app.workspace.on('resize', () => this.adoptAll()));
     this.registerEvent(this.app.workspace.on('window-close', (win) => this.release(win.doc)));
     this.refresh();
 
@@ -114,8 +119,27 @@ export default class FileTreeColorsPlugin extends Plugin {
     for (const doc of [...this.sheets.keys()]) this.release(doc);
   }
 
-  private adopt(doc: Document) {
-    if (this.sheets.has(doc) || !doc.defaultView) return;
+  /** Explorer containers already watched for a move to another document. */
+  private watched = new WeakSet<HTMLElement>();
+
+  private adoptAll() {
+    this.adopt(this.app.workspace.containerEl.ownerDocument);
+    this.app.workspace.iterateAllLeaves((leaf) => {
+      const el = leaf.view.containerEl;
+      this.adopt(el.ownerDocument);
+      if (leaf.view.getViewType() !== 'file-explorer' || this.watched.has(el)) return;
+      this.watched.add(el);
+      this.register(el.onWindowMigrated(() => this.adopt(el.ownerDocument)));
+    });
+  }
+
+  adopt(doc: Document) {
+    if (!doc.defaultView) return;
+    const known = this.sheets.get(doc);
+    if (known) {
+      if (!doc.adoptedStyleSheets.includes(known)) doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, known];
+      return;
+    }
     const sheet = new doc.defaultView.CSSStyleSheet();
     sheet.replaceSync(sheetCss(this.settings));
     doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
@@ -206,6 +230,7 @@ class ColorPickerModal extends Modal {
     const { contentEl, plugin, file } = this;
     const s = plugin.settings;
     this.setTitle(t('modal.title', { name: file.name }));
+    plugin.adopt(contentEl.ownerDocument); // the swatches take their color from the sheet
     contentEl.addClass('ftc-picker');
     const own = getEntry(s.colors, file.path);
     const inherited = !own ? effectiveColor(file.path, s) : null;
